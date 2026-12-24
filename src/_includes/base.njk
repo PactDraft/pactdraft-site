@@ -42,7 +42,7 @@
 {% if templateClass == 'post' %}{% set pcList = [imageId] %}{% else %}{% set pcList = collections.posts | reverse | limit(12) %}{% endif %}{% if templateClass != 'page' and templateClass != 'author' %}{% for h in pcList | imgHosts(2) %}<link rel="preconnect" href="{{ h }}"/>
 {% endfor %}{% endif %}
 {% if templateClass == 'post' and imageId %}<link rel="preload" as="image" href="{{ imageId | imgHero }}" fetchpriority="high"/>
-{% endif %}{% if templateClass != "post" and page.url != "/404.html" %}{% set ldCtx = {"kind": adPage, "title": (title or (cat.subLabel if cat else "")), "description": desc, "url": page.url, "updated": updated} %}<script type="application/ld+json">{{ ldCtx | schema(site, categories | withPosts(collections.posts)) | safe }}</script>
+{% endif %}{% if templateClass != "post" and page.url != "/404.html" %}{% set ldCtx = {"kind": adPage, "title": (title or (cat.subLabel if cat else "")), "description": desc, "url": page.url, "updated": updated} %}{{ ldCtx | schema(site, categories) | safe }}
 {% endif %}
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml"/>
 <!-- Favicon -->
@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded',function(){
   });
 });
 </script>
-<script type="application/json" id="pd-config">{"ga4":"{{ site.analytics.ga4 }}","clarity":"{{ site.analytics.clarity }}","adsClient":"{{ site.ads.client }}","adsOn":{{ "true" if site.ads.enabled else "false" }},"googleCmp":{{ "true" if site.ads.googleCmp else "false" }},"banner":"{{ site.consent.banner }}"}</script>
+<script type="application/json" id="pd-config">{{ site | pdConfig | safe }}</script>
 <script defer src="/assets/code/js/consent.js"></script>
 <script defer src="/assets/code/js/localtime.js"></script>
 </body>

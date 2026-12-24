@@ -44,7 +44,7 @@ adPage: post
 </div>
 </div>
 </header>
-{% set ldCtx = {"kind": "post", "title": title, "description": (description or excerpt), "url": page.url, "imageId": imageId, "imageAlt": imageAlt, "date": date, "updated": updated, "categoryLabel": categoryLabel, "categorySlug": categorySlug, "keywords": (keywords or ([subCategoryLabel, categoryLabel] | join(", "))), "content": content} %}<script type="application/ld+json">{{ ldCtx | schema(site, categories | withPosts(collections.posts)) | safe }}</script>
+{% set ldCtx = {"kind": "post", "title": title, "description": (description or excerpt), "url": page.url, "imageId": imageId, "imageAlt": imageAlt, "date": date, "updated": updated, "categoryLabel": categoryLabel, "categorySlug": categorySlug, "keywords": (keywords or ([subCategoryLabel, categoryLabel] | join(", "))), "content": content} %}{{ ldCtx | schema(site, categories) | safe }}
 
 
 
