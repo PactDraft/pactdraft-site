@@ -17,6 +17,11 @@
   }
   function load() {
     if (!ready) return;
+    if (C.gtm && allowed()) {
+      window.dataLayer = window.dataLayer || [];
+      if (!loaded.gtm) { loaded.gtm = 1; window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); }
+      script('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(C.gtm));
+    }
     if (C.ga4 && allowed()) {
       window.dataLayer = window.dataLayer || [];
       if (!window.gtag) { window.gtag = function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', C.ga4); }
@@ -30,7 +35,9 @@
       script('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + C.adsClient, { crossorigin: 'anonymous' });
   }
   function start() { if (ready) return; ready = true; load(); }
-  ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (n) { window.addEventListener(n, start, { once: true, passive: true }); });
+  // A tap on the cookie banner is a choice, not a reason to start loading.
+  function touched(e) { if (e.target && e.target.closest && e.target.closest('#pd-consent')) return; start(); }
+  ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (n) { window.addEventListener(n, touched, { passive: true }); });
   function later() { setTimeout(start, 4000); }
   if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
 

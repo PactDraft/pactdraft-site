@@ -3,7 +3,7 @@
   var tz = '';
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return; }
   // The zone abbreviation (IST, EST, BST, AEDT) depends on the locale, so pick it from the time zone.
-  var loc = /^Asia\/(Kolkata|Calcutta)$/.test(tz) ? 'en-IN' : /^Europe\//.test(tz) ? 'en-GB' : /^Australia\//.test(tz) ? 'en-AU' : /^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina)$/.test(tz) ? 'en-CA' : 'en-US';
+  var loc = /^Asia\/(Kolkata|Calcutta)$/.test(tz) ? 'en-IN' : /^Europe\//.test(tz) ? 'en-GB' : /^Australia\//.test(tz) ? 'en-AU' : /^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina)$/.test(tz) ? 'en-CA' : tz === 'Asia/Singapore' ? 'en-SG' : 'en-US';
   document.querySelectorAll('time[data-local]').forEach(function (t) {
     var d = new Date(t.getAttribute('datetime')); if (isNaN(d)) return;
     var p = {};
