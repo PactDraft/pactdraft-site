@@ -2,8 +2,8 @@
 layout: page.njk
 title: "Privacy Policy"
 permalink: "/privacy-policy/"
-description: "What information PactDraft collects, how it is used and your choices."
-updated: 2026-11-05
+description: "What information {name} collects, how it is used and your choices."
+updated: 2026-12-24
 ---
 This Privacy Policy explains what information {{ site.name }} ({{ site.url }}) collects, how we use it and the choices you have. {{ site.name }} is published by {{ site.founder.name }} from {{ site.address.oneLine }}.
 
@@ -15,13 +15,21 @@ This Privacy Policy explains what information {{ site.name }} ({{ site.url }}) c
 We do not offer user accounts and we do not ask for your name or phone number to read the site.
 
 ## Advertising
-We may show advertising from third-party partners such as MGID and, in the future, Google AdSense. These partners may use cookies and similar identifiers to show and measure ads. If you browse from Europe, the United Kingdom or nearby regions, we ask for your permission before advertising loads, and you can say no and keep reading. You can change your choice at any time with "Cookie settings" in the footer.
+We use Google AdSense, or have applied to use it, to show advertising.
+
+- Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this and other websites.
+- Google's advertising cookies let Google and its partners serve ads to you based on your visits to this and other sites on the internet.
+- You can turn off personalised advertising in [Google Ads Settings](https://adssettings.google.com), or opt out of some other vendors' cookies at [aboutads.info](https://www.aboutads.info/choices/).
+- How Google uses data from sites that use its services: [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).
 
 ## Analytics
-We may use analytics tools that count visits in aggregate. If we add one, we will name it on this page.
+We may use Google Analytics to count visits and Microsoft Clarity to understand how pages are used (for example clicks and scrolling, which can include session replay and heatmaps). These services set cookies or similar identifiers and receive technical data about your visit. See the [Google Privacy Policy](https://policies.google.com/privacy) and the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement).
+
+## Your cookie choice
+You can accept or reject analytics and advertising cookies with the cookie banner, and change your choice with "Cookie settings" at the bottom of any page. Visitors in Europe and the United Kingdom are asked before these load.
 
 ## Third-party services
-Our pages are hosted on GitHub Pages and our images are served from our own image host ({{ site.imageHosts[site.imageDefaultHost] }}), also on GitHub Pages. Fonts are served from our own domain. Links to other websites are not covered by this policy.
+Our website and images are hosted on GitHub Pages, and our domain's DNS is managed with Cloudflare. These providers receive technical data needed to deliver pages. Fonts are served from our own domain where possible, otherwise from Google Fonts. Links to other websites are not covered by this policy.
 
 ## How long we keep data
 We keep emails only as long as needed to handle your request and meet legal obligations. Preferences in local storage stay on your device until you clear them.

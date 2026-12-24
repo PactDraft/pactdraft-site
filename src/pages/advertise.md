@@ -2,13 +2,13 @@
 layout: page.njk
 title: "Advertise"
 permalink: "/advertise/"
-description: "Advertising and partnership enquiries for PactDraft."
-updated: 2026-11-05
+description: "Advertising and partnership enquiries for {name}."
+updated: 2026-12-24
 ---
 For advertising, sponsorship or partnership enquiries, write to **[{{ site.email }}](mailto:{{ site.email }})** with the subject "Advertising".
 
 ## How advertising works on {{ site.name }}
-- We show native advertising from third-party networks such as MGID. These ads are labeled and are separate from our articles.
+- We show advertising from third-party networks such as Google AdSense. Ads are separate from our articles.
 - We do not sell positive coverage and we do not publish sponsored content disguised as news.
 - We may decline advertisers whose products or messages are misleading, harmful or unlawful.
 

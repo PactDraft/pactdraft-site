@@ -2,10 +2,10 @@
 layout: page.njk
 title: "Contact"
 permalink: "/contact/"
-description: "How to contact PactDraft for corrections, news tips, advertising and copyright requests."
-updated: 2026-11-05
+description: "How to contact {name} for corrections, news tips, advertising and copyright requests."
+updated: 2026-12-24
 ---
-We read every message. Write to us at **[{{ site.email }}](mailto:{{ site.email }})** and we will reply within 3 business days.
+We read every message. Write to us at **[{{ site.email }}](mailto:{{ site.email }})** and we aim to reply within {{ site.contactReplyTime }}.
 
 ## What to write to us about
 - **Corrections:** use the subject "Correction" and include the article link. See our [Corrections Policy](/corrections/).

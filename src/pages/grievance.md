@@ -2,7 +2,7 @@
 layout: page.njk
 title: "Grievance Officer"
 permalink: "/grievance/"
-description: "How to file a complaint with the PactDraft Grievance Officer."
+description: "How to file a complaint with the {name} Grievance Officer."
 updated: 2026-11-05
 ---
 If you have a complaint about content on {{ site.name }}, your privacy or any other concern, you can write to our Grievance Officer.

@@ -2,7 +2,7 @@
 layout: page.njk
 title: "Terms of Use"
 permalink: "/terms/"
-description: "The terms for using the PactDraft website."
+description: "The terms for using the {name} website."
 updated: 2026-11-05
 ---
 By using {{ site.name }} ({{ site.url }}) you agree to these terms. If you do not agree, please do not use the site.

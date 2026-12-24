@@ -2,13 +2,13 @@
 layout: page.njk
 title: "Corrections Policy"
 permalink: "/corrections/"
-description: "How to report an error on PactDraft and how we correct it."
-updated: 2026-11-05
+description: "How to report an error on {name} and how we correct it."
+updated: 2026-12-24
 ---
 We want our reporting to be right. When it is not, we fix it and tell you.
 
 ## Report an error
-Email **[{{ site.email }}](mailto:{{ site.email }})** with the subject "Correction", the link to the article, what is wrong and, if you can, a source for the right information. We acknowledge every report within 24 hours.
+Email **[{{ site.email }}](mailto:{{ site.email }})** with the subject "Correction", the link to the article, what is wrong and, if you can, a source for the right information. We aim to acknowledge every report within {{ site.grievance.acknowledge }}.
 
 ## What we do
 - We check the claim against reliable sources.

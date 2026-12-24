@@ -2,7 +2,7 @@
 layout: page.njk
 title: "Copyright (DMCA)"
 permalink: "/dmca/"
-description: "How to send a copyright notice to PactDraft."
+description: "How to send a copyright notice to {name}."
 updated: 2026-11-05
 ---
 We respect copyright. If you believe content on {{ site.name }} infringes your copyright, email **[{{ site.email }}](mailto:{{ site.email }})** with the subject "Copyright notice" and include:
