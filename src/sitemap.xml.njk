@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
 <url><loc>{{ site.url }}/</loc></url>
 {% for p in site.sitemapPages %}<url><loc>{{ site.url }}{{ p }}</loc></url>
 {% endfor %}<url><loc>{{ site.url }}/author/{{ site.author.slug }}/</loc></url>
-{% for cat in categories %}<url><loc>{{ site.url }}/category/{{ cat.slug }}/</loc></url>
-{% for sub in cat.subs %}<url><loc>{{ site.url }}/category/{{ cat.slug }}/{{ sub.slug }}/</loc></url>
+{% for cat in categories | withPosts(collections.posts) %}<url><loc>{{ site.url }}/category/{{ cat.slug }}/</loc></url>
+{% for sub in cat.subs | withPosts(collections.posts, "subCategorySlug") %}<url><loc>{{ site.url }}/category/{{ cat.slug }}/{{ sub.slug }}/</loc></url>
 {% endfor %}{% endfor %}{% for post in collections.posts | reverse %}<url><loc>{{ site.url }}{{ post.url }}</loc><lastmod>{{ post.data.updated or (post | postDate) | isoDateTime }}</lastmod></url>
 {% endfor %}</urlset>

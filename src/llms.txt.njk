@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
 > {{ site.description }}
 
 ## Sections
-{% for cat in categories %}- [{{ cat.label }}]({{ site.url }}/category/{{ cat.slug }}/)
+{% for cat in categories | withPosts(collections.posts) %}- [{{ cat.label }}]({{ site.url }}/category/{{ cat.slug }}/)
 {% endfor %}
 ## About
 - [About]({{ site.url }}/about/)

@@ -15,6 +15,6 @@ eleventyComputed:
 <p class="font-body-sm text-body-sm text-on-surface-variant mb-8">Read how we work in our <a class="underline hover:text-primary" href="/editorial-policy/">Editorial Policy</a>. Found a mistake? <a class="underline hover:text-primary" href="/corrections/">Tell us</a>.</p>
 <h2 class="font-headline-md text-headline-md text-on-surface font-bold mb-4">Latest articles</h2>
 <ul class="space-y-4">
-{% for post in collections.posts | reverse | limit(30) %}<li><a class="font-headline-sm text-headline-sm text-on-surface font-bold hover:text-primary transition-colors" href="{{ post.url }}">{{ post.data.title }}</a><div class="font-body-sm text-body-sm text-on-surface-variant">{{ post.data.categoryLabel }} · {{ post | postDate | dateDisplay }}</div></li>
+{% for post in collections.posts | reverse | limit(30) %}<li><a class="font-headline-sm text-headline-sm text-on-surface font-bold hover:text-primary transition-colors" href="{{ post.url }}">{{ post.data.title }}</a><div class="font-body-sm text-body-sm text-on-surface-variant">{{ post.data.categoryLabel }} · <time data-local datetime="{{ post | postDate | isoDateTime }}">{{ post | postDate | dateDisplay }}</time></div></li>
 {% endfor %}</ul>
 </div></main>

@@ -34,19 +34,18 @@ adPage: home
 </article>
 {% endif %}
 
-<div data-ad-anchor="home-header"></div>
 
 <section class="flex flex-col gap-6">
 <div class="flex items-end justify-between">
-<div><span class="font-label-xs text-label-xs uppercase tracking-widest text-primary font-bold block mb-1">Latest Posts</span><h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">Latest Posts</h2></div>
+<div><h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">Latest Posts</h2></div>
 <a class="font-label-md text-label-md text-primary hover:text-primary-container inline-flex items-center gap-1 transition-colors" href="/all-posts/"><span>View all</span><span class="material-symbols-outlined text-[16px]">chevron_right</span></a>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-ad-feed="home-latest">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 {% for post in latest | limit(25) %}{{ macros.articleCard(post) }}{% endfor %}
 </div>
 </section>
 
-{% for cat in site.categories | limit(3) %}
+{% for cat in categories | withPosts(collections.posts) | limit(3) %}
 {% set catPosts = collections.posts | whereCategory(cat.slug) %}
 {% if catPosts.length > 0 %}
 <section class="flex flex-col gap-6">
@@ -57,7 +56,6 @@ adPage: home
 </section>
 {% endif %}
 {% endfor %}
-<div data-ad-anchor="home-end"></div>
 
 </div>
 {% include "sidebar.njk" %}
