@@ -73,6 +73,10 @@
       "url": "/editorial-policy/"
     },
     {
+      "label": "Open Source",
+      "url": "/open-source/"
+    },
+    {
       "label": "Corrections",
       "url": "/corrections/"
     },
@@ -121,7 +125,8 @@
     "/cookie-policy/",
     "/terms/",
     "/dmca/",
-    "/grievance/"
+    "/grievance/",
+    "/open-source/"
   ],
   "imageExt": "webp",
   "imageWidth": 1280,
@@ -149,11 +154,18 @@
     "googleCmp": false
   },
   "analytics": {
-    "ga4": "<script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-WQSMQ4L2\"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n</script>",
-    "clarity": "<script type=\"text/javascript\">\n(function(c,l,a,r,i,t,y){\n    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n    t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n})(window, document, \"clarity\", \"script\", \"zy5n00jk40\");\n</script>"
+    "gtm": "GTM-WQSMQ4L2",
+    "ga4": "",
+    "clarity": "zy5n00jk40"
   },
   "consent": {
     "banner": "all"
   },
-  "contactReplyTime": "3 business days"
+  "contactReplyTime": "3 business days",
+  "openSource": {
+    "org": "https://github.com/PactDraft",
+    "site": "https://github.com/PactDraft/pactdraft-site",
+    "images": "https://github.com/PactDraft/pactdraft-cdn",
+    "codeLicense": "MIT"
+  }
 }
