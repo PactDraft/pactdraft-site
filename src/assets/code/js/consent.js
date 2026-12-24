@@ -1,43 +1,63 @@
-/* PactDraft cookie consent.
-   Visitors whose browser time zone is in Europe (incl. UK) or the nearby Atlantic islands are asked before advertising loads.
-   Everyone else sees no banner (see the Cookie Policy). The choice is kept in localStorage "pd_consent".
-   Ads (mgid.js) wait for window.pdConsent.state === true. The footer link "Cookie settings" re-opens the banner. */
+/* Cookie choice + late loading of Google Analytics, Microsoft Clarity and AdSense.
+   All ids and switches come from #pd-config (built from src/_data/site.json). Choice: localStorage "pd_consent". */
 (function () {
   'use strict';
-  var KEY = 'pd_consent', saved = null, tz = '';
-  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { /* ignore */ }
-  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* ignore */ }
-  var needed = /^Europe\//.test(tz) || /^Atlantic\/(Reykjavik|Madeira|Canary|Azores|Faroe)$/.test(tz);
-  var api = window.pdConsent = { needed: needed, state: (saved && typeof saved.ads === 'boolean') ? saved.ads : (needed ? null : true), open: openBanner };
-
-  function save(v) {
-    try { localStorage.setItem(KEY, JSON.stringify({ ads: v, ts: Date.now() })); } catch (e) { /* ignore */ }
-    api.state = v;
-    var b = document.getElementById('pd-consent'); if (b && b.parentNode) b.parentNode.removeChild(b);
-    try { window.dispatchEvent(new Event('pd-consent')); } catch (e) { /* ignore */ }
+  var el = document.getElementById('pd-config'); if (!el) return;
+  var C = JSON.parse(el.textContent), KEY = 'pd_consent', saved = null, tz = '', loaded = {}, ready = false;
+  try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s.ads === 'boolean') saved = s.ads; } catch (e) {}
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var europe = /^Europe\//.test(tz) || /^Atlantic\/(Reykjavik|Madeira|Canary|Azores|Faroe)$/.test(tz);
+  var googleAsks = europe && C.googleCmp && C.adsOn;     // Google's certified message handles Europe
+  function allowed() { return europe ? saved === true : saved !== false; }
+  function script(src, attrs) {
+    if (loaded[src]) return; loaded[src] = 1;
+    var t = document.createElement('script'); t.async = true; t.src = src;
+    for (var k in attrs || {}) t.setAttribute(k, attrs[k]);
+    document.head.appendChild(t);
   }
+  function load() {
+    if (!ready) return;
+    if (C.ga4 && allowed()) {
+      window.dataLayer = window.dataLayer || [];
+      if (!window.gtag) { window.gtag = function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', C.ga4); }
+      script('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.ga4));
+    }
+    if (C.clarity && allowed()) {
+      window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+      script('https://www.clarity.ms/tag/' + encodeURIComponent(C.clarity));
+    }
+    if (C.adsOn && C.adsClient && (allowed() || googleAsks))
+      script('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + C.adsClient, { crossorigin: 'anonymous' });
+  }
+  function start() { if (ready) return; ready = true; load(); }
+  ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (n) { window.addEventListener(n, start, { once: true, passive: true }); });
+  function later() { setTimeout(start, 4000); }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
 
-  function openBanner() {
+  function close() { var b = document.getElementById('pd-consent'); if (b) b.remove(); }
+  function choose(v) {
+    var before = allowed(); saved = v;
+    try { localStorage.setItem(KEY, JSON.stringify({ ads: v, ts: Date.now() })); } catch (e) {}
+    close();
+    if (!v && before) location.reload(); else { ready = true; load(); }
+  }
+  function banner() {
     if (document.getElementById('pd-consent')) return;
-    var dark = document.documentElement.classList.contains('dark');
     var b = document.createElement('div');
-    b.id = 'pd-consent'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookie consent');
-    b.style.cssText = 'position:fixed;z-index:2147483000;left:12px;right:12px;bottom:12px;max-width:520px;padding:16px;border-radius:14px;font:14px/1.5 system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.22);border:1px solid ' + (dark ? '#33423d' : '#cfd6d1') + ';background:' + (dark ? '#16201d' : '#ffffff') + ';color:' + (dark ? '#e8efe9' : '#1b1c1c');
-    b.innerHTML = '<p style="margin:0 0 12px">We use cookies and similar technology to show advertising. Allow it? You can change your mind any time from "Cookie settings" in the footer. <a href="/cookie-policy/" style="text-decoration:underline;color:inherit">Cookie Policy</a></p>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-v="1" style="padding:9px 16px;border-radius:9px;border:0;background:#045f1c;color:#fff;font-weight:600;cursor:pointer">Accept</button>' +
-      '<button type="button" data-v="0" style="padding:9px 16px;border-radius:9px;border:1px solid ' + (dark ? '#4a5b55' : '#9aa7a0') + ';background:transparent;color:inherit;font-weight:600;cursor:pointer">Reject</button></div>';
-    b.addEventListener('click', function (e) {
-      var v = e.target && e.target.getAttribute && e.target.getAttribute('data-v');
-      if (v === '1') save(true); else if (v === '0') save(false);
-    });
+    b.id = 'pd-consent'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookie choice');
+    b.className = 'fixed left-3 right-3 bottom-3 sm:right-auto max-w-lg rounded-xl p-4 shadow-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-sm text-body-sm';
+    b.style.zIndex = '2147483000';
+    b.innerHTML = '<p class="mb-3">We use cookies for analytics and advertising. Allow them? You can change this any time under "Cookie settings" at the bottom of the page. <a class="underline" href="/cookie-policy/">Cookie Policy</a></p>' +
+      '<div class="flex gap-2"><button type="button" data-v="1" class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md">Accept</button>' +
+      '<button type="button" data-v="0" class="px-4 py-2 rounded-lg border border-outline-variant font-label-md">Reject</button></div>';
+    b.addEventListener('click', function (e) { var v = e.target.getAttribute('data-v'); if (v) choose(v === '1'); });
     document.body.appendChild(b);
   }
-
   document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest && e.target.closest('a[href="#cookie-settings"]');
-    if (a) { e.preventDefault(); openBanner(); }
+    var a = e.target.closest && e.target.closest('a[href="#cookie-settings"]'); if (!a) return;
+    e.preventDefault();
+    if (googleAsks && window.googlefc && window.googlefc.showRevocationMessage) window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage);
+    else banner();
   });
-  if (needed && api.state === null) {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openBanner); else openBanner();
-  }
+  if (saved === null && !googleAsks && (C.banner === 'all' || (C.banner === 'europe' && europe))) banner();
 })();
