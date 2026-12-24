@@ -25,7 +25,7 @@ eleventyComputed:
 </div>
 </div>
 <div class="mb-8 flex flex-wrap gap-2">
-{% for sub in cat.subs | withPosts(collections.posts, "subCategorySlug") %}<a href="/category/{{ cat.slug }}/{{ sub.slug }}/" class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">{{ sub.label }}</a>
+{% for sub in cat.subs %}<a href="/category/{{ cat.slug }}/{{ sub.slug }}/" class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">{{ sub.label }}</a>
 {% endfor %}
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
