@@ -3,7 +3,7 @@ layout: page.njk
 title: "Editorial Policy"
 permalink: "/editorial-policy/"
 description: "How {name} chooses, writes, checks and corrects its articles."
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 This policy explains how {{ site.name }} decides what to publish and the standards we hold ourselves to.
 
@@ -28,3 +28,6 @@ We do not accept payment to publish or change news coverage.
 
 ## Contact
 Questions about this policy: [{{ site.email }}](mailto:{{ site.email }}).
+
+## Open source
+The code that builds this website is public. See [Open Source](/open-source/).

@@ -3,7 +3,7 @@ layout: page.njk
 title: "Terms of Use"
 permalink: "/terms/"
 description: "The terms for using the {name} website."
-updated: 2026-11-05
+updated: 2026-12-25
 ---
 By using {{ site.name }} ({{ site.url }}) you agree to these terms. If you do not agree, please do not use the site.
 
@@ -14,7 +14,7 @@ You may read and share links to our articles for personal, non-commercial use. Y
 Articles on {{ site.name }} are for general information. They are not legal, financial, medical or other professional advice. We work to be accurate (see our [Editorial Policy](/editorial-policy/)) but cannot promise every article is complete or error-free.
 
 ## Intellectual property
-The {{ site.name }} name, logo and original content belong to the publisher. Third-party names, logos and quoted material belong to their owners. To report a copyright problem see [Copyright (DMCA)](/dmca/).
+Our website code is open source under the {{ site.openSource.codeLicense }} Licence (see [Open Source](/open-source/)). The {{ site.name }} name, logo, articles and images belong to the publisher and are not covered by that licence. Third-party names, logos and quoted material belong to their owners. To report a copyright problem see [Copyright (DMCA)](/dmca/).
 
 ## Links and advertising
 Our pages may link to other websites and show third-party advertising. We do not control those sites or ads and are not responsible for them.

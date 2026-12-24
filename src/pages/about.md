@@ -3,7 +3,7 @@ layout: page.njk
 title: "About Us"
 permalink: "/about/"
 description: "About {name}: who runs it, how articles are made and how to reach us."
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 {{ site.name }} is an independent news website that publishes clear, sourced updates and explainers on India, the United States, the United Kingdom, world affairs, technology, business, defense, and science and health.
 
@@ -21,3 +21,6 @@ News is easier to trust when you can see where it came from. Every {{ site.name 
 {% endfor %}
 ## Contact
 Email: [{{ site.email }}](mailto:{{ site.email }}). Address: {{ site.address.oneLine }}. More on the [Contact page](/contact/).
+
+## Open source
+The code that builds this website is public. See [Open Source](/open-source/).

@@ -3,7 +3,7 @@ layout: page.njk
 title: "Cookie Policy"
 permalink: "/cookie-policy/"
 description: "Which cookies and local storage {name} uses and how to control them."
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 Cookies are small files stored by your browser. We also use your browser's local storage, which works in a similar way.
 
@@ -20,7 +20,7 @@ These are needed for the site to work as you expect and are not shared with anyo
 | Service | Purpose | Examples |
 |---|---|---|
 | Google AdSense | Shows and measures ads | __gads, __gpi |
-| Google Analytics | Counts visits | _ga, _ga_* |
+| Google Tag Manager and Analytics | Loads tags and counts visits | _ga, _ga_* |
 | Microsoft Clarity | Shows how pages are used | _clck, _clsk |
 
 A service sets cookies only when it is switched on. If you browse from Europe or the United Kingdom, we ask before loading them. Elsewhere they load unless you reject them.
