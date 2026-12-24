@@ -5,7 +5,7 @@
 3. DNS: `www` CNAME -> `<github-user>.github.io`; the apex `pactdraft.com` keeps the 4 GitHub A records (GitHub then sends `pactdraft.com` to `www`); `cdn` CNAME -> `<github-user>.github.io`, DNS only (grey cloud).
 4. Publish about 30 articles while the site is still hidden (`"indexable": false`).
 5. Open the site on a phone: dark mode, search, every page in the footer, 404 page.
-6. MGID: manager moves the domain (same site and widget IDs) -> set `"enabled": true` in `src/_data/mgid.json` -> check `?adaudit=1` on a post.
+6. AdSense: add the site in AdSense, verify with the meta tag or ads.txt, then publish the Europe message in Privacy & messaging and set `ads.googleCmp` to `true` in `src/_data/site.json`.
 7. Check `ads.txt` on the live domain.
 8. `"indexable"` is already true (pages can be indexed) but `"announceSitemap": false` keeps the sitemap out of robots.txt, so nothing is pushed to Google yet. When you are happy: set `"announceSitemap": true`, deploy, then add the site in Google Search Console (Domain property) and send `sitemap.xml` and `sitemap-news.xml`.
 9. Google Publisher Center (Google News) and Bing Webmaster Tools.
