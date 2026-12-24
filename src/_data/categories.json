@@ -138,6 +138,98 @@
     ]
   },
   {
+    "label": "Canada",
+    "slug": "canada",
+    "subs": [
+      {
+        "label": "CA National",
+        "slug": "ca-national"
+      },
+      {
+        "label": "CA Politics",
+        "slug": "ca-politics"
+      },
+      {
+        "label": "CA Government",
+        "slug": "ca-government"
+      },
+      {
+        "label": "CA Elections",
+        "slug": "ca-elections"
+      },
+      {
+        "label": "CA Defense",
+        "slug": "ca-defense"
+      },
+      {
+        "label": "CA Law And Justice",
+        "slug": "ca-law-and-justice"
+      },
+      {
+        "label": "CA Economy",
+        "slug": "ca-economy"
+      },
+      {
+        "label": "CA Society",
+        "slug": "ca-society"
+      },
+      {
+        "label": "CA Science And Environment",
+        "slug": "ca-science-and-environment"
+      },
+      {
+        "label": "CA Sport",
+        "slug": "ca-sport"
+      }
+    ]
+  },
+  {
+    "label": "Australia",
+    "slug": "australia",
+    "subs": [
+      {
+        "label": "AU National",
+        "slug": "au-national"
+      },
+      {
+        "label": "AU Politics",
+        "slug": "au-politics"
+      },
+      {
+        "label": "AU Government",
+        "slug": "au-government"
+      },
+      {
+        "label": "AU Elections",
+        "slug": "au-elections"
+      },
+      {
+        "label": "AU Defense",
+        "slug": "au-defense"
+      },
+      {
+        "label": "AU Law And Justice",
+        "slug": "au-law-and-justice"
+      },
+      {
+        "label": "AU Economy",
+        "slug": "au-economy"
+      },
+      {
+        "label": "AU Society",
+        "slug": "au-society"
+      },
+      {
+        "label": "AU Science And Environment",
+        "slug": "au-science-and-environment"
+      },
+      {
+        "label": "AU Sport",
+        "slug": "au-sport"
+      }
+    ]
+  },
+  {
     "label": "World",
     "slug": "world",
     "subs": [

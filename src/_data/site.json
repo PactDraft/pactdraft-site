@@ -1,13 +1,13 @@
 {
   "name": "PactDraft",
   "shortName": "PactDraft",
-  "tagline": "Clear, sourced news updates",
+  "tagline": "Clear news, with sources",
   "domain": "www.pactdraft.com",
   "url": "https://www.pactdraft.com",
   "language": "en",
   "locale": "en_US",
   "timezone": "Asia/Kolkata",
-  "description": "PactDraft publishes clear, sourced news and explainers on India, the United States, the United Kingdom, world affairs, technology, business, defense and science and health.",
+  "description": "PactDraft publishes clear, sourced news and explainers on India, the United States, the United Kingdom, Canada, Australia and world affairs, plus technology, business, defense, science and health.",
   "indexable": true,
   "email": "contact@pactdraft.com",
   "founder": {
@@ -43,7 +43,7 @@
   },
   "imageDefaultHost": "c1",
   "github": {
-    "owner": "earthinsider",
+    "owner": "PactDraft",
     "siteRepo": "pactdraft-site",
     "cdnRepo": "pactdraft-cdn"
   },
@@ -131,5 +131,29 @@
   "images": {
     "variants": true
   },
-  "announceSitemap": false
+  "announceSitemap": true,
+  "logoFileWidth": 729,
+  "logoFileHeight": 160,
+  "theme": {
+    "primary": "#006033",
+    "browserBar": "#045f1c",
+    "background": "#fcf9f8"
+  },
+  "nav": {
+    "maxCategories": 5
+  },
+  "ads": {
+    "enabled": true,
+    "client": "ca-pub-2523481526880633",
+    "publisherId": "pub-2523481526880633",
+    "googleCmp": false
+  },
+  "analytics": {
+    "ga4": "",
+    "clarity": ""
+  },
+  "consent": {
+    "banner": "all"
+  },
+  "contactReplyTime": "3 business days"
 }
