@@ -1,5 +1,8 @@
 # Changelog
 
+## 24 Dec 2026
+- MGID removed; AdSense, GA4 and Clarity controlled from site.json; local time; new schema graph; policy pages updated; Canada and Australia added.
+
 ## v1.5.2 - full logo (with .com) everywhere
 - Header, footer and the Organization / publisher schema logo now use `logo-full.png` (dark: `logo-full-dark.png`) instead of the shorter `logo-header` wordmark. Only `site.json` changed (`logoHeader`, `logoHeaderDark`, `logoSchema`, `logoWidth` 146, `logoHeight` 32).
 Suggested commit message: `change: use the full PactDraft.com logo in header, footer and schema`

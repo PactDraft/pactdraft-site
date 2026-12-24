@@ -2,6 +2,7 @@
 const site = require("./src/_data/site.json");
 
 const lib = require("./lib/image.js");
+const schema = require("./lib/schema.js");
 // The CDN repo makes the feature and card versions itself from the one uploaded image:
 //   image/feature/<slug>.<ext> (home featured card), image/card/<slug>.<ext> (every small card).
 // site.json -> images.variants: false = use the original file everywhere.
@@ -48,47 +49,6 @@ function isoOf(v) {
   return d && !isNaN(d.getTime()) ? d.toISOString() : undefined;
 }
 
-function ldJson(ctx, s) {
-  if (!ctx || !s) return "";
-  var base = s.url, abs = function (p) { return /^https?:/.test(p) ? p : base + p; };
-  var authorUrl = base + "/author/" + s.author.slug + "/";
-  var out = [];
-  var same = s.social ? Object.keys(s.social).map(function (k) { return s.social[k]; }).filter(function (v) { return typeof v === "string" && /^https?:/.test(v); }) : [];
-  if (ctx.kind === "post") {
-    var url = base + (ctx.url || "");
-    var art = {
-      "@context": "https://schema.org", "@type": "NewsArticle",
-      mainEntityOfPage: { "@type": "WebPage", "@id": url },
-      headline: String(ctx.title || "").slice(0, 110),
-      description: ctx.description || s.description,
-      image: ctx.imageId ? [imgOg(ctx.imageId)] : undefined,
-      datePublished: isoOf(ctx.date), dateModified: isoOf(ctx.updated || ctx.date),
-      author: { "@type": "Organization", name: s.author.name, url: authorUrl },
-      publisher: { "@type": "Organization", name: s.name, url: base + "/", logo: { "@type": "ImageObject", url: abs(s.logoSchema || s.logo) } },
-      articleSection: ctx.categoryLabel || undefined, inLanguage: s.language || "en"
-    };
-    out.push(art);
-    var items = [{ "@type": "ListItem", position: 1, name: "Home", item: base + "/" }];
-    if (ctx.categorySlug) items.push({ "@type": "ListItem", position: 2, name: ctx.categoryLabel || ctx.categorySlug, item: base + "/category/" + ctx.categorySlug + "/" });
-    items.push({ "@type": "ListItem", position: items.length + 1, name: art.headline, item: url });
-    out.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items });
-  } else if (ctx.kind === "home") {
-    out.push({ "@context": "https://schema.org", "@type": "WebSite", name: s.name, url: base + "/", inLanguage: s.language || "en",
-      potentialAction: { "@type": "SearchAction", target: base + "/search/?q={search_term_string}", "query-input": "required name=search_term_string" } });
-    out.push({ "@context": "https://schema.org", "@type": "NewsMediaOrganization", name: s.name, url: base + "/", logo: abs(s.logoSchema || s.logo),
-      email: s.email, founder: { "@type": "Person", name: s.founder.name, jobTitle: s.founder.title },
-      address: { "@type": "PostalAddress", addressLocality: s.address.locality, addressRegion: s.address.region, postalCode: s.address.postalCode, addressCountry: s.address.countryCode },
-      contactPoint: { "@type": "ContactPoint", contactType: "editorial", email: s.email },
-      publishingPrinciples: base + "/editorial-policy/", correctionsPolicy: base + "/corrections/",
-      sameAs: same.length ? same : undefined });
-  } else if (ctx.kind === "author") {
-    out.push({ "@context": "https://schema.org", "@type": "ProfilePage", url: authorUrl,
-      mainEntity: { "@type": "Organization", name: s.author.name, url: authorUrl, description: s.author.bio,
-        parentOrganization: { "@type": "Organization", name: s.name, url: base + "/" } } });
-  } else return "";
-  return JSON.stringify(out).replace(/</g, "\\u003c");
-}
-
 // Real publish date of a collection item (front-matter date, which may carry a time and timezone).
 function realDate(item) {
   var raw = item && item.data && item.data.date;
@@ -101,7 +61,6 @@ function realDate(item) {
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
-  eleventyConfig.addPassthroughCopy("src/ads.txt");
 
   // All published posts: src/_posts/*.md (n8n adds one file per article), oldest first.
   // Templates call "| reverse" for newest first. Files with "draft: true" are left out.
@@ -121,22 +80,20 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("imgMime", function (id) { return lib.mime(id); });
   eleventyConfig.addFilter("imgHosts", function (list, n) { return imgHosts(list, n); });
   eleventyConfig.addFilter("dedupeLead", function (html, id) { return dedupeLead(html, id); });
-  eleventyConfig.addFilter("ldJson", function (ctx, s) { return ldJson(ctx, s); });
-
-  eleventyConfig.addFilter("mgidConfig", function (m, pageKey) {
-    if (!m || !m.enabled || !pageKey || !m.pages || !m.pages[pageKey]) return "";
-    var cfg = Object.assign(
-      { loader: m.loader, hosts: m.hosts, gapMs: m.gapMs, startAfterMs: m.startAfterMs, minWords: m.minWordsBetween, page: pageKey },
-      m.pages[pageKey]
-    );
-    return JSON.stringify(cfg).replace(/</g, "\\u003c");
+  eleventyConfig.addFilter("schema", function (ctx, s, cats) { return schema(ctx, s, cats, ctx.imageId ? imgOg(ctx.imageId) : ""); });
+  // Categories that have at least one article (empty ones stay out of menus, sitemap and search).
+  eleventyConfig.addFilter("withPosts", function (cats, posts, key) {
+    return (cats || []).filter(function (c) { return (posts || []).some(function (p) { return p.data[key || "categorySlug"] === c.slug; }); });
   });
 
   eleventyConfig.addFilter("postDate", function (item) { return realDate(item); });
   eleventyConfig.addFilter("utcDate", function (dateObj) { return new Date(dateObj).toUTCString(); });
+  // Text shown without JavaScript (UTC). localtime.js replaces it with the visitor's own time.
   eleventyConfig.addFilter("dateDisplay", function (dateObj) {
-    if (!dateObj) return "";
-    return new Date(dateObj).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: site.timezone || "UTC" });
+    var d = dateObj ? new Date(dateObj) : null;
+    if (!d || isNaN(d.getTime())) return "";
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + ", " +
+      d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "UTC" }) + " UTC";
   });
   eleventyConfig.addFilter("isoDate", function (dateObj) {
     var s = isoOf(dateObj); return s ? s.split("T")[0] : "";

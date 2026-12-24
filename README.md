@@ -16,7 +16,7 @@ See `docs/n8n-post-format.md`. File name = URL slug = image folder name.
 n8n uploads ONE image per article to the CDN repo (`pactdraft-cdn`). That repo builds the feature and card versions itself (see its README); the site just points to `/image/<slug>.<ext>`, `/image/feature/...` and `/image/card/...`. `src/_data/site.json` -> `"images": {"variants": false}` uses the original everywhere.
 
 ## Ads
-`src/_data/mgid.json` -> `"enabled": false` until MGID confirms the new domain. Debug: add `?adaudit=1` (on-screen report) or `?noads=1` to a URL.
+Ads: Google AdSense. Ids and on/off switches are in `src/_data/site.json` (`ads`, `analytics`, `consent`).
 
 ## More
 `docs/LAUNCH-CHECKLIST.md`, `docs/GITHUB-RENAME-REMINDER.md`, `CHANGELOG.md`.

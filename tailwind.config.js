@@ -55,7 +55,7 @@ module.exports = {
         "surface-tint": "#076d3b",
         "on-secondary-fixed-variant": "#084a74",
         "surface-container-highest": "rgb(var(--color-surface-container-highest) / <alpha-value>)",
-        "primary": "#006033"
+        "primary": require("./src/_data/site.json").theme.primary
       },
       borderRadius: {
         DEFAULT: "0.25rem",
