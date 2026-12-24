@@ -80,6 +80,14 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("imgMime", function (id) { return lib.mime(id); });
   eleventyConfig.addFilter("imgHosts", function (list, n) { return imgHosts(list, n); });
   eleventyConfig.addFilter("dedupeLead", function (html, id) { return dedupeLead(html, id); });
+  // Settings for consent.js. Only the ids are kept, so a whole pasted snippet cannot break the page.
+  eleventyConfig.addFilter("pdConfig", function (s) {
+    var a = s.analytics || {}, ads = s.ads || {};
+    var pick = function (v, re) { var m = String(v || "").match(re); return m ? m[1] || m[0] : ""; };
+    return JSON.stringify({ gtm: pick(a.gtm || a.ga4, /GTM-[A-Z0-9]+/), ga4: pick(a.ga4, /\bG-[A-Z0-9]{4,}/),
+      clarity: pick(a.clarity, /clarity\.ms\/tag\/([a-z0-9]{6,})/) || pick(a.clarity, /["']script["']\s*,\s*["']([a-z0-9]{6,})["']/) || pick(a.clarity, /^\s*([a-z0-9]{6,})\s*$/),
+      adsClient: ads.client || "", adsOn: !!ads.enabled, googleCmp: !!ads.googleCmp, banner: (s.consent || {}).banner || "all" }).replace(/</g, "\\u003c");
+  });
   eleventyConfig.addFilter("schema", function (ctx, s, cats) { return schema(ctx, s, cats, ctx.imageId ? imgOg(ctx.imageId) : ""); });
   // Categories that have at least one article (empty ones stay out of menus, sitemap and search).
   eleventyConfig.addFilter("withPosts", function (cats, posts, key) {
