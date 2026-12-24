@@ -154,8 +154,8 @@
     "googleCmp": false
   },
   "analytics": {
-    "gtm": "GTM-WQSMQ4L2",
-    "ga4": "",
+    "gtm": "",
+    "ga4": "G-4HQ6DKLKP7",
     "clarity": "zy5n00jk40"
   },
   "consent": {
