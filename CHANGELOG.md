@@ -1,7 +1,21 @@
 # Changelog
 
-## 24 Dec 2026
-- MGID removed; AdSense, GA4 and Clarity controlled from site.json; local time; new schema graph; policy pages updated; Canada and Australia added.
+## v1.6.0 - 25 Dec 2026
+Site
+- Reading bar is full at the end of the article; "Was this post helpful?" removed.
+- Date with time in the visitor's time zone (UTC without JavaScript).
+- MGID removed. AdSense, GA4 (G-4HQ6DKLKP7), Clarity and the cookie banner are set in `src/_data/site.json`.
+- Pasted tracking snippets no longer break the consent script.
+- One JSON-LD block per schema type on every page where it applies.
+- Canada and Australia categories with sub-categories; all categories visible (empty ones are noindex).
+- Open Source page, MIT licence for code, content rights reserved.
+- Policy pages updated; new tagline; sitemap listed in robots.txt.
+CDN
+- Main images are published at 1280x720.
+n8n
+- Main v12 and Publish v2: Canada and Australia switched on.
+Content
+- Kept 12 articles; removed the rest with their images. Fixed cut-off lines in some kept articles and removed "Read more"-style endings from excerpts.
 
 ## v1.5.2 - full logo (with .com) everywhere
 - Header, footer and the Organization / publisher schema logo now use `logo-full.png` (dark: `logo-full-dark.png`) instead of the shorter `logo-header` wordmark. Only `site.json` changed (`logoHeader`, `logoHeaderDark`, `logoSchema`, `logoWidth` 146, `logoHeight` 32).
