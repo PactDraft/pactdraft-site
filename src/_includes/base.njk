@@ -11,6 +11,8 @@
 </script>
 <meta charset="utf-8"/>
 <meta name="google-adsense-account" content="{{ site.ads.client }}"/>
+{% if site.ads.enabled %}<script>(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.ads.client }}" crossorigin="anonymous"></script>{% endif %}
 {% set desc = (description or excerpt or site.description) | replace("{name}", site.name) %}
 {% set emptyCat = false %}{% if adPage == "category" and cat %}{% set n = collections.posts | whereCategory(cat.subSlug or cat.slug) %}{% if n.length == 0 %}{% set emptyCat = true %}{% endif %}{% endif %}
 <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
