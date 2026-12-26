@@ -3,7 +3,7 @@ layout: page.njk
 title: "Privacy Policy"
 permalink: "/privacy-policy/"
 description: "What information {name} collects, how it is used and your choices."
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 This Privacy Policy explains what information {{ site.name }} ({{ site.url }}) collects, how we use it and the choices you have. {{ site.name }} is published by {{ site.founder.name }} from {{ site.address.oneLine }}.
 
@@ -26,7 +26,7 @@ We use Google AdSense, or have applied to use it, to show advertising.
 We may use Google Tag Manager and Google Analytics to count visits and Microsoft Clarity to understand how pages are used (for example clicks and scrolling, which can include session replay and heatmaps). These services set cookies or similar identifiers and receive technical data about your visit. See the [Google Privacy Policy](https://policies.google.com/privacy) and the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement).
 
 ## Your cookie choice
-You can accept or reject analytics and advertising cookies with the cookie banner, and change your choice with "Cookie settings" at the bottom of any page. Visitors in Europe and the United Kingdom are asked before these load.
+You can accept or reject analytics and advertising cookies with the cookie banner, and change your choice with "Cookie settings" at the bottom of any page. Visitors in Europe and the United Kingdom are asked before analytics load and before ads are requested. The AdSense code itself loads with the page.
 
 ## Third-party services
 Our website and images are hosted on GitHub Pages, and our domain's DNS is managed with Cloudflare. These providers receive technical data needed to deliver pages. Fonts are served from our own domain where possible, otherwise from Google Fonts. Links to other websites are not covered by this policy.
