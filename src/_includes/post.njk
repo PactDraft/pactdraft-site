@@ -30,6 +30,7 @@ adPage: post
 </div>{% endif %}
 <div class="flex flex-wrap items-center justify-between gap-3 py-3 bg-surface-container-low rounded-xl px-5">
 <span class="font-label-md text-label-md text-on-surface-variant">Published by <a class="underline hover:text-primary" rel="author" href="/author/{{ site.author.slug }}/">{{ site.author.name }}</a></span>
+{% if site.editorial.humanReview and reviewed != false %}<span class="font-label-md text-label-md text-on-surface-variant">Reviewed by <a class="underline hover:text-primary" href="/about/">{{ site.editorial.reviewer }}</a></span>{% endif %}
 <div class="flex items-center gap-2 shrink-0 flex-wrap">
 <span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider mr-1 hidden sm:inline">Share</span>
 <a aria-label="Share on X" class="w-9 h-9 flex items-center justify-center rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all shadow-sm" id="share-x" href="#" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">close</span></a>
@@ -44,7 +45,7 @@ adPage: post
 </div>
 </div>
 </header>
-{% set ldCtx = {"kind": "post", "title": title, "description": (description or excerpt), "url": page.url, "imageId": imageId, "imageAlt": imageAlt, "date": date, "updated": updated, "categoryLabel": categoryLabel, "categorySlug": categorySlug, "keywords": (keywords or ([subCategoryLabel, categoryLabel] | join(", "))), "content": content} %}{{ ldCtx | schema(site, categories) | safe }}
+{% set ldCtx = {"kind": "post", "title": title, "description": (description or excerpt), "url": page.url, "imageId": imageId, "imageAlt": imageAlt, "date": date, "updated": updated, "categoryLabel": categoryLabel, "categorySlug": categorySlug, "reviewed": (reviewed != false), "keywords": (keywords or ([subCategoryLabel, categoryLabel] | join(", "))), "content": content} %}{{ ldCtx | schema(site, categories | withPosts(collections.posts)) | safe }}
 
 
 
