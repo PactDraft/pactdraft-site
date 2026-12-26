@@ -1,6 +1,6 @@
 {
   "name": "pactdraft-site",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "private": true,
   "description": "PactDraft news site (Eleventy + Tailwind)",
   "scripts": {

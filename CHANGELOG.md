@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.7.1 - 26 Dec 2026
+- AdSense code is in the page head; ad requests stay paused until the cookie choice allows them.
+
 ## v1.7.0 - 26 Dec 2026
 - "Reviewed by {reviewer}" on every article (`editorial` in site.json; a post with `reviewed: false` hides it), also in schema (`editor`, `reviewedBy`).
 - Editorial Policy, About and Open Source pages describe the review before publication.
