@@ -34,9 +34,10 @@
     "resolve": "15 days"
   },
   "editorial": {
-    "humanReview": false,
+    "humanReview": true,
     "aiAssisted": true,
-    "illustrativeImages": true
+    "illustrativeImages": true,
+    "reviewer": "Raunak Anand"
   },
   "imageHosts": {
     "c1": "https://cdn.pactdraft.com"
