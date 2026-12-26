@@ -31,8 +31,8 @@
       window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
       script('https://www.clarity.ms/tag/' + encodeURIComponent(C.clarity));
     }
-    if (C.adsOn && C.adsClient && (allowed() || googleAsks))
-      script('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + C.adsClient, { crossorigin: 'anonymous' });
+    // The AdSense script is in <head> with ad requests paused; a choice that allows ads releases them.
+    if (C.adsOn && (allowed() || googleAsks)) (window.adsbygoogle = window.adsbygoogle || []).pauseAdRequests = 0;
   }
   function start() { if (ready) return; ready = true; load(); }
   // A tap on the cookie banner is a choice, not a reason to start loading.
