@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7.0 - 26 Dec 2026
+- "Reviewed by {reviewer}" on every article (`editorial` in site.json; a post with `reviewed: false` hides it), also in schema (`editor`, `reviewedBy`).
+- Editorial Policy, About and Open Source pages describe the review before publication.
+- Categories and sub-categories without articles are hidden from menus and lists.
+
 ## v1.6.0 - 25 Dec 2026
 Site
 - Reading bar is full at the end of the article; "Was this post helpful?" removed.
