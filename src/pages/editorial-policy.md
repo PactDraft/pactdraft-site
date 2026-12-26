@@ -3,12 +3,12 @@ layout: page.njk
 title: "Editorial Policy"
 permalink: "/editorial-policy/"
 description: "How {name} chooses, writes, checks and corrects its articles."
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 This policy explains how {{ site.name }} decides what to publish and the standards we hold ourselves to.
 
 ## How our articles are produced
-Articles are published by the [{{ site.author.name }}](/author/{{ site.author.slug }}/). {% if site.editorial.humanReview %}We use AI-assisted tools to research and draft articles, and a human editor reviews each one before it is published.{% else %}Articles are researched, written and published by an automated, AI-assisted process. They are not reviewed by a human editor before publication. AI can make mistakes. Check important facts against the sources linked in each article, and tell us when something is wrong.{% endif %}
+Articles are published by the [{{ site.author.name }}](/author/{{ site.author.slug }}/). {% if site.editorial.humanReview %}Every article is drafted with AI tools and then reviewed by {{ site.editorial.reviewer }} before it is published. The review covers checking facts against the sources, checking names, numbers and dates, and editing the text. An article that is not approved is not published. If you still find a mistake, tell us.{% else %}Articles are researched, written and published by an automated, AI-assisted process. They are not reviewed by a human editor before publication. AI can make mistakes. Check important facts against the sources linked in each article, and tell us when something is wrong.{% endif %}
 
 ## Our standards
 - **Sources.** Every article ends with a list of the sources it relies on. We attribute claims and do not invent quotes, people or documents.
