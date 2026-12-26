@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
 > {{ site.description }}
 
 ## Sections
-{% for cat in categories %}- [{{ cat.label }}]({{ site.url }}/category/{{ cat.slug }}/)
+{% for cat in categories | withPosts(collections.posts) %}- [{{ cat.label }}]({{ site.url }}/category/{{ cat.slug }}/)
 {% endfor %}
 ## About
 - [About]({{ site.url }}/about/)
@@ -21,7 +21,7 @@ eleventyExcludeFromCollections: true
 - [Image delivery code]({{ site.openSource.images }})
 
 ## How articles are made
-AI-assisted and automated{% if not site.editorial.humanReview %}, without human review before publication{% endif %}. Each article lists its sources. See {{ site.url }}/editorial-policy/
+{% if site.editorial.humanReview %}AI-assisted drafts, reviewed by {{ site.editorial.reviewer }} before publication.{% else %}AI-assisted and automated, without human review before publication.{% endif %} Each article lists its sources. See {{ site.url }}/editorial-policy/
 
 ## Feeds
 - [Sitemap]({{ site.url }}/sitemap.xml)
