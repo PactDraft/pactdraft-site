@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.8.0 - 29 Dec 2026
+- Web push on pactdraft.com (Firebase project pactdraft-push): opt-in card, "News alerts" in the footer, settings in `site.json` `push`.
+- Social profile links added (schema sameAs) and Mastodon `rel=me`.
+
 ## v1.7.1 - 26 Dec 2026
 - AdSense code is in the page head; ad requests stay paused until the cookie choice allows them.
 

@@ -88,6 +88,11 @@ module.exports = function (eleventyConfig) {
       clarity: pick(a.clarity, /clarity\.ms\/tag\/([a-z0-9]{6,})/) || pick(a.clarity, /["']script["']\s*,\s*["']([a-z0-9]{6,})["']/) || pick(a.clarity, /^\s*([a-z0-9]{6,})\s*$/),
       adsClient: ads.client || "", adsOn: !!ads.enabled, googleCmp: !!ads.googleCmp, banner: (s.consent || {}).banner || "all" }).replace(/</g, "\\u003c");
   });
+  eleventyConfig.addFilter("pushConfig", function (s) {
+    var p = s.push || {};
+    return JSON.stringify({ name: s.name, sdk: p.sdk, firebase: p.firebase, vapidKey: p.vapidKey, registerUrl: p.registerUrl, cooldownDays: p.cooldownDays }).replace(/</g, "\\u003c");
+  });
+  eleventyConfig.addPassthroughCopy({ "src/firebase-messaging-sw.js": "firebase-messaging-sw.js" });
   eleventyConfig.addFilter("schema", function (ctx, s, cats) { return schema(ctx, s, cats, ctx.imageId ? imgOg(ctx.imageId) : ""); });
   // Categories that have at least one article (empty ones stay out of menus, sitemap and search).
   eleventyConfig.addFilter("withPosts", function (cats, posts, key) {
