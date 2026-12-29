@@ -58,11 +58,17 @@
   "faviconPng": "/assets/icons/favicon-32.png",
   "network": [],
   "social": {
-    "telegram": "",
-    "discord": "",
-    "instagram": "",
-    "youtube": "",
-    "x": ""
+    "telegram": "https://t.me/PactDraft",
+    "discord": "https://discord.gg/YTXH5nRqz9",
+    "instagram": "https://www.instagram.com/PactDraft/",
+    "youtube": "https://www.youtube.com/@PactDraft",
+    "x": "https://x.com/PactDraft_com",
+    "facebook": "https://www.facebook.com/PactDraft",
+    "threads": "https://www.threads.net/@PactDraft",
+    "pinterest": "https://www.pinterest.com/pactdraft/",
+    "bluesky": "https://bsky.app/profile/pactdraft.com",
+    "mastodon": "https://mastodon.social/@PactDraft",
+    "tumblr": "https://www.tumblr.com/PactDraft"
   },
   "footerLinks": [
     {
@@ -112,6 +118,10 @@
     {
       "label": "Cookie settings",
       "url": "#cookie-settings"
+    },
+    {
+      "label": "News alerts",
+      "url": "#push-alerts"
     }
   ],
   "sitemapPages": [
@@ -168,5 +178,20 @@
     "site": "https://github.com/PactDraft/pactdraft-site",
     "images": "https://github.com/PactDraft/pactdraft-cdn",
     "codeLicense": "MIT"
+  },
+  "push": {
+    "enabled": true,
+    "sdk": "13.5.1",
+    "cooldownDays": 3,
+    "registerUrl": "https://earth-insider-n8n.onrender.com/webhook/pd-push-subscribe",
+    "vapidKey": "BHB-fi82fv4NclgrAYLuBwGcnjip6rTYhka0ZH48dBw6qccjB9LDUAdKQm7Ewso72dYzyt0mc9Oz9rW3NjBjTlY",
+    "firebase": {
+      "apiKey": "AIzaSyD__s_nTJkLXza--wioutALPYFxWdF_oXA",
+      "authDomain": "pactdraft-push.firebaseapp.com",
+      "projectId": "pactdraft-push",
+      "storageBucket": "pactdraft-push.firebasestorage.app",
+      "messagingSenderId": "277116702778",
+      "appId": "1:277116702778:web:8e9096d45976aad1c4a503"
+    }
   }
 }
